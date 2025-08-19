@@ -1,0 +1,4 @@
+Flask==3.0.3
+googletrans==4.0.0-rc1
+cryptography==42.0.7
+httpcore==0.15.0   # Needed to avoid the SyncHTTPTransport bug
