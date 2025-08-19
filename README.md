@@ -26,3 +26,41 @@ Users can **login, encrypt/decrypt messages**, and translate them across multipl
 ---
 
 ## 📂 Project Structure
+team24/
+│── main.py
+│── requirements.txt
+│── README.md
+│── templates/
+│     ├── login.html
+│     └── index.html
+
+
+python -m venv venv
+source venv/bin/activate    # On Linux/Mac
+venv\Scripts\activate       # On Windows
+
+3️⃣ Install dependencies
+pip install -r requirements.txt
+
+
+⚠️ If you face issues with googletrans, switch to deep-translator.
+
+4️⃣ Run the app
+python main.py
+
+
+Then open in browser:
+
+http://127.0.0.1:5000/
+
+📖 Usage
+
+Go to the Login page (/login).
+
+On successful login, you’ll be redirected to the Home page (/index).
+
+Enter text → Encrypt / Decrypt / Translate.
+
+Messages will disappear after a set time for security.
+
+
