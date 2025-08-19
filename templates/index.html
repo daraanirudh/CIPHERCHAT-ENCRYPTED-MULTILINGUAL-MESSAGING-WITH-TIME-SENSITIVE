@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Encryption/Decryption Tool</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-image: url("https://assets.onecompiler.app/42w8ru6ca/42ysynqwr/WhatsApp%20Image%202024-11-21%20at%2021.45.34_67bd42ba.jpg"); 
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            color: #000000;
+        }
+        h1 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: rgba(0, 0, 0, 0.7); 
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+        }
+        label {
+            font-size: 1.1rem;
+            font-weight: bold;
+            margin-bottom: 8px;
+            display: block;
+            color: #ffffff;
+        }
+        input, select, button {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 16px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 1rem;
+        }
+        input[type="text"], input[type="password"] {
+            background-color: #fafafa;
+        }
+        button {
+            background-color: #4CAF50;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            border: none;
+            transition: background-color 0.3s;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        .reset-btn {
+            background-color: #f44336;
+        }
+        .reset-btn:hover {
+            background-color: #e53935;
+        }
+        .result {
+            background-color: rgba(56, 142, 60, 0.8); 
+            padding: 15px;
+            border-radius: 6px;
+            margin-top: 20px;
+            font-size: 1.1rem;
+            color: #ffffff;
+        }
+        .error {
+            background-color: rgba(211, 47, 47, 0.8); 
+            padding: 15px;
+            border-radius: 6px;
+            margin-top: 20px;
+            font-size: 1.1rem;
+            color: #ffffff;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+    </style>
+    <script>
+        function hideDecryptedText() {
+            const decryptedDiv = document.getElementById('decrypted-result');
+            if (decryptedDiv) {
+                setTimeout(() => {
+                    decryptedDiv.style.display = 'none';
+                }, 10000); // 10 seconds
+            }
+        }
+    </script>
+</head>
+<body onload="hideDecryptedText()">
+    <h1>CipherChat</h1>
+    <div class="container">
+        <form method="POST">
+            <div class="form-group">
+                <label for="text">Text:</label>
+                <input type="text" id="text" name="text" placeholder="Enter your text here" required>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password:</label>
+                <input type="password" id="password" name="password" placeholder="Enter your password" required>
+            </div>
+
+            <div class="form-group">
+                <label for="operation">Operation:</label>
+                <select id="operation" name="operation">
+                    <option value="encrypt">Encrypt</option>
+                    <option value="decrypt">Decrypt</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="target_language">Target Language:</label>
+                <select id="target_language" name="target_language">
+                    <option value="en">English</option>
+                    <option value="es">Spanish</option>
+                    <option value="fr">French</option>
+                    <option value="de">German</option>
+                    <option value="it">Italian</option>
+                    <option value="pt">Portuguese</option>
+                    <option value="te">Telugu</option>
+                    <option value="hi">Hindi</option>
+                </select>
+            </div>
+
+            <button type="submit">Submit</button>
+            <button type="reset" class="reset-btn">Reset</button>
+            <a href="{{ url_for('logout') }}"><button type="button" class="reset-btn">Logout</button></a>
+        </form>
+
+        {% if result %}
+            <div class="result" id="decrypted-result">
+                <h3>Result:</h3>
+                <p>{{ result }}</p>
+            </div>
+        {% endif %}
+
+        {% if translated_text %}
+            <div class="result">
+                <h3>Translated Text:</h3>
+                <p>{{ translated_text }}</p>
+            </div>
+        {% endif %}
+
+        {% if error %}
+            <div class="error">
+                <h3>Error:</h3>
+                <p>{{ error }}</p>
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
